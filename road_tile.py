@@ -48,13 +48,9 @@ class RoadTile:
             surface.blit(chiffre,(24, 20))
         # Couleur selon le type de case
         if self.type == "checkpoint":
-            surface.fill((40, 160, 80))
-
-        elif self.type == "finish":
-            surface.fill((220, 190, 30))
-
-        else:
-            surface.fill((80, 80, 90))
+            lettre = police.render('C', True, (255, 255, 255))
+            rect = lettre.get_rect(center=(tile_size // 2, tile_size // 2))
+            surface.blit(lettre, rect)
 
 
         surface.fill(couleur)
