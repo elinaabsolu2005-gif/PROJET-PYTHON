@@ -56,6 +56,7 @@ class Car:
         
         self.y += self.speed * math.cos(math.radians(self.angle))
         self.x -= self.speed * math.sin(math.radians(self.angle))
+        self._rester_dans_ecran()
 
 
     def build_sprite(self) -> pygame.Surface:

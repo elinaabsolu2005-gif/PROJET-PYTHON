@@ -1,7 +1,8 @@
 from constants import GameState, GRID_ROWS, GRID_COLS
-from model.car import Car
-from model.circuit import Circuit
-from model.road_tile import RoadTile
+from car import Car
+from circuit import Circuit
+from road_tile import RoadTile
+import math
 
 circuit_1 =[
     # 25/11 ajouté par Luna
@@ -50,26 +51,26 @@ class GameModel:
         #Luna:ajouter
         self.vainqueur = None
 
+    
     def creer_circuit(self):
-        grille1=[]
-        for row in range(GRID_ROWS):
-            ligne=[]
-            for col in range(GRID_COLS):
-                terrain = circuit_1[row][col]
-                ligne.append(RoadTile(col,row,terrain))
-            grille1.append(ligne)
-        grille2=[]
-        for row in range(GRID_ROWS):
-            ligne=[]
-            for col in range(GRID_COLS):
-                terrain = circuit_2[row][col]
-                ligne.append(RoadTile(col,row,terrain))
-            grille2.append(ligne)
-        self.circuits=[
-            Circuit(grille1),
-            Circuit(grille2)
-        ]
-        #Modifié par Elina le 28/11
+        grilles = []
+
+        for circuit_data in [circuit_1, circuit_2]:
+
+            grille = []
+
+            for row in range(GRID_ROWS):
+                ligne = []
+
+                for col in range(GRID_COLS):
+                    terrain = circuit_data[row][col]
+                    ligne.append(RoadTile(col, row, terrain))
+
+                grille.append(ligne)
+
+            grilles.append(grille)
+
+        # Positions des checkpoints pour chaque circuit
         definitions = [
             [(4, 3), (6, 5)],
             [(3, 3), (5, 5)]
@@ -77,31 +78,28 @@ class GameModel:
 
         self.circuits = []
 
-        for checkpoints in definitions:
+        for index, grille in enumerate(grilles):
 
-            grille = [
-                [RoadTile(col, row) for col in range(GRID_COLS)]
-                for row in range(GRID_ROWS)
-            ]
-
-            for numero, (col, row) in enumerate(checkpoints):
+            # Ajouter les checkpoints
+            for numero, (col, row) in enumerate(definitions[index]):
 
                 grille[row][col] = RoadTile(
                     col, row,
+                    terrain=0,
                     type="checkpoint",
                     checkpoint_id=numero
                 )
 
-            # Arrivée sur 2 cases : une par joueur
+            # Ajouter les cases d'arrivée
             for col in (7, 8):
 
                 grille[1][col] = RoadTile(
                     col, 1,
+                    terrain=0,
                     type="finish"
                 )
 
             self.circuits.append(Circuit(grille, 3))
-
 
     def choisir_circuit(self,num):
         self.circuits_choisi=num
@@ -150,11 +148,8 @@ class GameModel:
     def update(self) -> None:
         if self.state != GameState.RACING or self.circuit is None:
             return
-
-        #modifié par Savvianna le 28/11
-        #self.car1.update_position()
-        #self.car2.update_position()
-        
+        self.car1.update_position()
+        self.car2.update_position()
         #Modifié le 26/11 par Savvianna: regarder si le cas est un boost, la voiture accélère
         tile = self.circuit.get_tile_at_pixel(self.car1.x, self.car1.y)
         if tile is not None and tile.block == 'boost':
@@ -175,9 +170,6 @@ class GameModel:
             ancienne_y = car.y
 
             car.update_position()
-
-            #modifié par Savvianna le 28/11: Pour que le voiture reste à l'écran
-            car._rester_dans_ecran()
 
             # Vérifier les cases traversées
             distance = math.hypot(
