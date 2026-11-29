@@ -69,7 +69,6 @@ class Car:
         
     def accelerate(self) -> None:
         #Modifié par Luna: maximum speed
-        print(self.speed)
         if not self.speed > 5:
             self.speed += CAR_ACCELERATION
 
