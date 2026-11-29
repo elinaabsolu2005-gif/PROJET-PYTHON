@@ -35,7 +35,6 @@ class Car:
 
     #ajouté par Luna: Changer des values selon les conditions de terrain
     def cond_terrain(self,terrain) -> None:
-        print (terrain)
         if terrain == 0:
             self.K = 0.01
             self.slowdown = -1.0
