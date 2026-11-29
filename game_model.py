@@ -157,9 +157,7 @@ class GameModel:
     def update(self):
         if self.state != GameState.RACING or self.circuit is None:
             return
-        self.car1.update_position()
-        self.car2.update_position()
-
+            
         #Modifié le 26/11 par Savvianna: regarder si le cas est un boost, la voiture accélère
         tile = self.circuit.get_tile_at_pixel(self.car1.x, self.car1.y)
         if tile is not None and tile.block == 'boost':
