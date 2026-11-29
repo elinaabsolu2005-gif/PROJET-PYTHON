@@ -51,7 +51,7 @@ class RoadTile:
         elif self.block in ('1', '2'):
             chiffre = police.render(self.block, True, (255, 255, 255))
             surface.blit(chiffre, (24, 20))
-        print("TYPE DE LA CASE :", self.type)
+
         if self.type == "checkpoint":
             lettre = police.render('C', True, (255, 255, 255))
             rect = lettre.get_rect(center=(tile_size // 2, tile_size // 2))
