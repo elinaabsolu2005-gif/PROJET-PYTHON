@@ -22,20 +22,21 @@ circuit_1 =[
         [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
     ]
 
-circuit_2 =[
-        [0,1,2,2,2,0,0,0,0,0,0,0,0,0,0,0],
-        [0,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0],
-        [0,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0],
-        [0,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0],
-        [0,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0],
-        [0,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0],
-        [0,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0],
-        [0,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0],
-        [0,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0],
-        [0,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0],
-        [0,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0],
-        [0,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0],
-    ]
+#modifié le 28/11 par Elina : design du circuit 2 
+circuit_2 = [
+    [4,4,0,0,0,0,0,0,0,0,0,0,0,0,4,4],
+    [4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4],
+    [0,0,1,1,0,0,0,0,0,0,0,1,1,0,0,0],
+    [0,0,1,2,1,0,0,0,0,0,1,2,1,0,0,0],
+    [0,0,1,1,0,0,0,0,0,0,0,1,1,0,0,0],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+    [0,0,0,0,0,3,3,3,3,3,3,0,0,0,0,0],
+    [0,0,0,0,0,0,3,3,3,3,0,0,0,0,0,0],
+    [0,0,0,0,0,0,0,3,3,0,0,0,0,0,0,0],
+    [4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4],
+    [4,4,0,0,0,0,0,0,0,0,0,0,0,0,4,4],
+    [4,4,4,0,0,0,0,0,0,0,0,0,0,4,4,4]
+]
 
 
 class GameModel:
@@ -51,7 +52,7 @@ class GameModel:
         self.circuit = None
         self.circuits = []
 
-        self.circuit_choisi = 0
+        self.circuits_choisi = 0
 
         self.vainqueur = None
 
@@ -69,7 +70,7 @@ class GameModel:
 
                 for col in range(GRID_COLS):
                     terrain = circuit_data[row][col]
-                    ligne.append(RoadTile(col, row, terrain))
+                    ligne.append(RoadTile(col, row, terrain=terrain))
 
                 grille.append(ligne)
 
@@ -108,16 +109,18 @@ class GameModel:
         
 
     def choisir_circuit(self,num):
-        self.circuit_choisi=num
+        self.circuits_choisi=num
 
     #Modifié par Savvianna le 26/11: ajoute des deux blocs boost au circuit choisi et ajoute des cases de départ des 2 joueurs
     def load_circuit(self) -> None: 
-        self.circuit = self.circuits[self.circuit_choisi]
+        self.circuit = self.circuits[self.circuits_choisi]
         self.circuit.get_tile(5, 3).block = 'boost'
         self.circuit.get_tile(8, 6).block = 'boost'
         self.circuit.get_tile(7, 1).block = '1'
         self.circuit.get_tile(8, 1).block = '2'
         self.spawn_car()
+        # modifié par Elina le 28/11
+        self.vainqueur = None
         self.state = GameState.RACING
 
     def spawn_car(self) -> None:
@@ -173,13 +176,13 @@ class GameModel:
             ancienne_x = car.x
             ancienne_y = car.y
 
+            # Ajouté par Luna : appliquer les conditions du terrain du circuit sélectionné
+            tile = self.circuit.get_tile_at_pixel(car.x, car.y)
+
+            if tile is not None:
+                car.cond_terrain(tile.terrain)
+
             car.update_position()
-
-            #ajouté par Luna: check the position 27/11
-            col_now = int(car.x // TILE_SIZE)
-            row_now = int(car.y // TILE_SIZE)
-            car.cond_terrain(circuit_1[row_now][col_now])
-
 
             # Vérifier les cases traversées
             distance = math.hypot(
