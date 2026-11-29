@@ -94,7 +94,6 @@ class Car:
         else:
             self.delay = 0.0
         self.speed += self.delay
-        print(f"speed: {self.speed}, delay: {self.delay}")
 
     def update_position(self) -> None:
         #Modifié par Luna 28/11: Ajoute de la conduite en drift
