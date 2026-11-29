@@ -109,6 +109,10 @@ class GameController:
 
         if player_input['turn_right']:
             car.turn_right()
+            
+        if not player_input['accelerate'] and not player_input['brake']:
+            #Luna: 27/11
+            car.slow_down()
 
     def render(self) -> None:
         self.view.draw(self.model)
