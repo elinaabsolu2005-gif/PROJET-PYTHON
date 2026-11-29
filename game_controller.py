@@ -4,9 +4,9 @@ from constants import (
     WINDOW_WIDTH, WINDOW_HEIGHT, FPS,
     GameState
 )
-from game_model import GameModel
-from game_view import GameView
-from input_handler import InputHandler
+from model.game_model import GameModel
+from view.game_view import GameView
+from controller.input_handler import InputHandler
 
 class GameController:
 
@@ -109,7 +109,6 @@ class GameController:
 
         if player_input['turn_right']:
             car.turn_right()
-            
         if not player_input['accelerate'] and not player_input['brake']:
             #Luna: 27/11
             car.slow_down()
