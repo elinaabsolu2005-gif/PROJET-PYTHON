@@ -18,7 +18,7 @@ class RoadTile:
         self.checkpoint_id = checkpoint_id
 
     def get_sprite(self, tile_size: int = TILE_SIZE) -> pygame.Surface:
-    """Crée et renvoie l'image de la case"""
+        """Crée et renvoie l'image de la case"""
         #vérification si l'image existe déjà dans la bonne taile et si oui réutilisation
         if self.sprite and self.sprite.get_width() == tile_size:
             return self.sprite
