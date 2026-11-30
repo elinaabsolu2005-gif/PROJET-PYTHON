@@ -17,9 +17,10 @@ from game_model import GameModel
 
 
 class GameView:
+    """Classe qui gère l'affichage du jeu à l'écran"""
 
     def __init__(self, screen):
-
+        """Initialise l'écran et la police de l'écriture"""
         self.screen = screen
 
         self.font = pygame.font.SysFont(
@@ -27,7 +28,7 @@ class GameView:
         )
 
     def draw(self, model):
-
+        """Affiche l'écran correspondant à l'état du jeu"""
         self.screen.fill(COLOR_BG)
 
         if model.state == GameState.MENU:
@@ -45,7 +46,7 @@ class GameView:
         pygame.display.flip()
 
     def _draw_menu(self, model):
-
+        """Affiche le menu principal"""
         cx = WINDOW_WIDTH // 2
 
         title = self.font.render(
@@ -102,7 +103,7 @@ class GameView:
             )
 
     def _draw_selection(self, model):
-
+        """Affiche l'écran de sélection du circuit"""
         cx = WINDOW_WIDTH // 2
 
         title = self.font.render(
@@ -171,7 +172,7 @@ class GameView:
         )
 
     def _draw_racing(self, model):
-
+        """Affiche le circuit, les 2 voitures et le nombre de tours"""
         if model.circuit is None:
             return
 
@@ -181,9 +182,10 @@ class GameView:
         ):
 
             for col_idx, tile in enumerate(row):
-
+                #récupération de l'image de chaque case
                 sprite = tile.get_sprite(TILE_SIZE)
 
+                #affichage de la case à sa place sur l'écran
                 self.screen.blit(
                     sprite,
                     (
