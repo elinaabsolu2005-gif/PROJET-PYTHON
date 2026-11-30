@@ -3,11 +3,12 @@ import pygame
 from constants import TILE_SIZE
 
 class RoadTile:
+    """Classe qui représente une case du circuit"""
     """25/11 commit par Luna"""
 
     def __init__(self, col: int, row: int, terrain: int,
                  block=None, type=None, checkpoint_id=None):
-
+        """Initialise la position et les caractéristiques de la case"""
         self.col = col
         self.row = row
         self.sprite = None
@@ -17,10 +18,11 @@ class RoadTile:
         self.checkpoint_id = checkpoint_id
 
     def get_sprite(self, tile_size: int = TILE_SIZE) -> pygame.Surface:
-
+    """Crée et renvoie l'image de la case"""
+        #vérification si l'image existe déjà dans la bonne taile et si oui réutilisation
         if self.sprite and self.sprite.get_width() == tile_size:
             return self.sprite
-
+        
         surface = pygame.Surface((tile_size, tile_size))
 
         # Couleur selon le terrain
@@ -60,5 +62,6 @@ class RoadTile:
         # Bordure
         pygame.draw.rect(surface, (60, 60, 70), surface.get_rect(), 2)
 
+        #enregistrement de l'image créée
         self.sprite = surface
         return self.sprite
