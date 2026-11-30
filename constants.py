@@ -13,6 +13,7 @@ CAR_HEIGHT = 50
 BOOST_ACCELERATION=0.5
 
 class GameState:
+    """Classe pour pouvoir distinguer le menu principal, le choix du circuit et la course"""
     MENU = "menu"
     #25/11 ajoute choix circuit par Luna
     CHOIX_CIRCUIT = "choix_circuit"
