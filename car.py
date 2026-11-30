@@ -7,7 +7,7 @@ CAR_ACCELERATION, CAR_WIDTH, CAR_HEIGHT, TILE_SIZE, BOOST_ACCELERATION, WINDOW_W
 
 
 class Car:
-
+    """Classe qui gère les voitures et leurs déplacements""" 
     def __init__(self, start_col: int, start_row: int):
         """
         t_speed: Coefficient d'accélération selon le terrain.
@@ -15,17 +15,19 @@ class Car:
         slowdown:Coefficient de décélération selon le terrain.
         delay:Variation de la vitesse due à la décélération.
         """
+        #Position de départ de la voiture
         self.x = start_col * TILE_SIZE + TILE_SIZE // 2
         self.y = start_row * TILE_SIZE + TILE_SIZE // 2
         self.speed: float = 0.0
         self.angle: float = 0.0
+        #création de l'image de la voiture
         self.sprite = self.build_sprite()
         #modification par Elina le 26/11: Initialisation du nombre des tours de la derniere case
         #modification par Elina le 26/11: fixation de nombre des checkpoints qu'il faut valider
         self.derniere_case=None
         self.tours=0
         self.checkpoints_valides=set()
-        #Luna: 27/11
+        #Luna: 27/11: Initialisation des paramètres de déplacement
         self.vx: float = 0.0
         self.vy: float = 0.0
         self.delay: float = 0.0
@@ -95,15 +97,18 @@ class Car:
 
     def update_position(self) -> None:
         #Modifié par Luna 28/11: Ajoute de la conduite en drift
+        #Conversion de l'angle en radians
         angle_rad = math.radians(self.angle)
 
         #calcule target speed
         target_vx = -self.speed * math.sin(angle_rad)
         target_vy = self.speed * math.cos(angle_rad)
-
+        
+        #calcule de la différence des vitesses
         dx = target_vx - self.vx
         dy = target_vy - self.vy
-
+        
+        #Mise à jour des vitesses horizontales et verticaux
         self.vx += self.K * dx
         self.vy += self.K * dy
 
@@ -115,6 +120,7 @@ class Car:
         self.y += self.vy 
 
         #elina 29/11
+        #Vérification des limites de la fenêtre
         self._rester_dans_ecran()
 
 
@@ -132,7 +138,7 @@ class Car:
         return rotated, rect
 
     def _rester_dans_ecran(self):
-
+        
         marge = CAR_WIDTH / 2
 
         x = max(marge, min(WINDOW_WIDTH - marge, self.x))
