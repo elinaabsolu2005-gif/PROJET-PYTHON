@@ -124,7 +124,7 @@ class GameModel:
         self.vainqueur = None
         self.state = GameState.RACING
         
-    #pour créer les 2 nouvelles voitures:
+    #pour créer les 2 nouvelles voitures et les placer sur leur positions de départ:
     def spawn_car(self) -> None:
         #Luna:
         self.car1 = Car(7, 1)
@@ -132,47 +132,54 @@ class GameModel:
 
 
     def verifier_bloc(self, car, tile):
-
-        if tile is None:
+    """ Verifier si une voiture passe par un checkpoint ou sur la ligne d'arrivée pour pouvoir mettre à jour sa progression"""
+    #Verification s'il existe une case
+        if tile is None: 
             return
-
+    #Verification si la voiture passe par un checkpoint
         if tile.type == "checkpoint":
 
             car.checkpoints_valides.add(tile.checkpoint_id)
 
+    #Verification si la voiture passe par une ligne d'arrivé
         elif tile.type == "finish":
-
+        #Verification que tout les checkpoints ont été validées
             tous_valides = set(
                 self.circuit.checkpoints
             ).issubset(car.checkpoints_valides)
-
+            #si tous les checkpoints validées, augmentation du nombre des tours
             if tous_valides:
 
                 car.tours += 1
 
                 car.checkpoints_valides.clear() # repartir du zéro pour le tour suivant
-
+                #Verification si les tours totals a été atteint
                 if car.tours >= self.circuit.nombre_tours:
                     self.vainqueur = car #si la voiture a fait 3 tours et a passé par les checkpoints a gagné
 
     # Indentée : c'est bien une méthode de GameModel
     def update(self):
+        """ Mettre à jour les positions des voitures, les effets des terrains et la validation des cases traversées"""
         if self.state != GameState.RACING or self.circuit is None:
             return
             
         #Modifié le 26/11 par Savvianna: regarder si le cas est un boost, la voiture accélère
+        #Pour récupérer la case située sous la première voiture:
         tile = self.circuit.get_tile_at_pixel(self.car1.x, self.car1.y)
         if tile is not None and tile.block == 'boost':
             self.car1.boost()
+        #Pour récupérer la case située sous la deuxième voiture  
         tile = self.circuit.get_tile_at_pixel(self.car2.x, self.car2.y)
         if tile is not None and tile.block == 'boost':
             self.car2.boost()
         #modifié par Elina le 28/11
+        #Pour parcourir les deux voitures et mettre à jour leur position:
         for car in [self.car1, self.car2]:
             if car is None:
                 continue
             if self.vainqueur is not None:
                 return
+            #Enregistrement de l'ancienne position de la voiture
             ancienne_x = car.x
             ancienne_y = car.y
 
@@ -184,7 +191,7 @@ class GameModel:
 
             car.update_position()
 
-            # Vérifier les cases traversées
+            # Calcul de la distance entre la nouvelle et l'ancienne position de la voiture
             distance = math.hypot(
                 car.x - ancienne_x,
                 car.y - ancienne_y
