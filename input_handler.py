@@ -34,8 +34,8 @@ class InputHandler:
     def get_inputs(self) -> list[dict]:
         """Lit les touches appuyeés au clavier et renvoie une liste des 2 dictionnaires qu'elle contient pour chaque action si elle est demandée ou pas(True, False)."""
         keys = pygame.key.get_pressed()
-        inputs = []
-        for mapping in self.mappings:
+        inputs = [] #liste quel contient les actions des 2 joueurs
+        for mapping in self.mappings: #Parcourir le commandes pour chaque joueur
             p = {action: False for action in mapping.values()} 
             for key, action in mapping.items(): 
                 if keys[key]:
