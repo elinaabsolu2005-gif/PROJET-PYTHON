@@ -132,7 +132,7 @@ class GameModel:
 
 
     def verifier_bloc(self, car, tile):
-    """ Verifier si une voiture passe par un checkpoint ou sur la ligne d'arrivée pour pouvoir mettre à jour sa progression"""
+        """ Verifier si une voiture passe par un checkpoint ou sur la ligne d'arrivée pour pouvoir mettre à jour sa progression"""
     #Verification s'il existe une case
         if tile is None: 
             return
