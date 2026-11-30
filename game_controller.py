@@ -9,7 +9,7 @@ from view.game_view import GameView
 from controller.input_handler import InputHandler
 
 class GameController:
-"""Classe qui gère le déroulement du jeu""" 
+    """Classe qui gère le déroulement du jeu""" 
     def __init__(self):
         """Initialisation des différents éléments nécessaires au jeu"""
         self.screen = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
@@ -41,7 +41,7 @@ class GameController:
                 self.handle_keydown(event.key)
 
     def handle_keydown(self, key):
-    """Gère les touches du clavier selon la state (Menu, dans le jeu, choix du circuit) du jeu"""
+        """Gère les touches du clavier selon la state (Menu, dans le jeu, choix du circuit) du jeu"""
         #Récuperation de l'état actuel du jeu
         state = self.model.state
 
