@@ -125,6 +125,7 @@ class Car:
 
 
     def build_sprite(self) -> pygame.Surface:
+        #dessin de la voiture
         surf = pygame.Surface((CAR_WIDTH, CAR_HEIGHT), pygame.SRCALPHA)
         pygame.draw.rect(surf, (255, 0, 0), (0, 0, CAR_WIDTH,
                          CAR_HEIGHT), border_radius=5) 
@@ -133,6 +134,7 @@ class Car:
         return surf
 
     def get_rotated_sprite(self) -> tuple[pygame.Surface, pygame.Rect]:
+        """pour que la voiture puisse effectuer une rotation"""
         rotated = pygame.transform.rotate(self.sprite, -self.angle)
         rect = rotated.get_rect(center=(int(self.x), int(self.y)))
         return rotated, rect
