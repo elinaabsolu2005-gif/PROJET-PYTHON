@@ -30,8 +30,18 @@ Le jeu comprend plusieurs fonctionnalités :
     ```sh
     python -m venv venv
     ```
+3. Activer l'environnement virtuel :
 
-3. Installer les dépendances :
+    Sous Windows :
+    ```sh
+    venv\Scripts\activate
+    ```
+
+    Sous macOS / Linux :
+    ```sh
+    source venv/bin/activate
+    ```
+4. Installer les dépendances :
     ```sh
     pip install -r requirements.txt
     ```
